@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- Only this site's own files may run, and data can only be sent to GitHub's API -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' blob: https://raw.githubusercontent.com; media-src blob: https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'" />
+  <title>Portfolio Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <main id="login-view" class="login">
+    <form id="login-form" class="panel">
+      <h1>// Portfolio Admin</h1>
+      <p class="muted">Log in with a GitHub fine-grained token for your <code>portfolio</code> repository.</p>
+
+      <label for="token">GitHub token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required />
+
+      <label class="check">
+        <input id="remember" type="checkbox" />
+        <span>Remember on this device (use only on your own computer)</span>
+      </label>
+
+      <button type="submit" class="btn primary">Log in</button>
+      <p id="login-status" class="status" role="alert"></p>
+
+      <details>
+        <summary>How to create the token</summary>
+        <ol>
+          <li>GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens.</li>
+          <li>Choose <b>Generate new token</b> and set an expiry date.</li>
+          <li>Repository access: <b>Only select repositories</b> → <code>portfolio</code>.</li>
+          <li>Repository permissions: <b>Contents → Read and write</b>.</li>
+          <li>Generate, copy the token and paste it above.</li>
+        </ol>
+      </details>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <strong>// Portfolio Admin</strong>
+      <div>
+        <a href="index.html" target="_blank" rel="noopener">View site</a>
+        <button id="logout" type="button" class="btn">Log out</button>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabs">
+      <button type="button" data-tab="about" class="tab">About page</button>
+      <button type="button" data-tab="certifications" class="tab">Certifications</button>
+      <button type="button" data-tab="projects" class="tab">Projects</button>
+      <button type="button" data-tab="skills" class="tab">Skills</button>
+    </nav>
+
+    <p id="status" class="status banner" role="status"></p>
+
+    <div id="content-view" class="layout">
+      <section class="panel">
+        <div class="list-head">
+          <h2 id="list-title">Items</h2>
+          <button id="new-item" type="button" class="btn">+ New</button>
+        </div>
+        <input id="search" type="search" placeholder="Search..." aria-label="Search" />
+        <ul id="list" class="list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2 id="form-title">New item</h2>
+        <form id="item-form" novalidate>
+          <div id="fields"></div>
+          <div class="actions">
+            <button id="publish" type="submit" class="btn primary">Publish</button>
+            <button id="cancel" type="button" class="btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Preview</h2>
+        <div id="preview" class="card"></div>
+      </section>
+    </div>
+
+    <form id="about-view" hidden novalidate>
+      <section class="panel">
+        <h2>1. Top of page</h2>
+        <div class="split">
+          <div>
+            <label for="a-headline">Headline (each line shows on its own line)</label>
+            <textarea id="a-headline"></textarea>
+            <label for="a-intro">Introduction</label>
+            <textarea id="a-intro"></textarea>
+          </div>
+          <div>
+            <img id="current-photo" alt="Current profile photo" />
+            <label id="photo-drop" class="drop">
+              <span>New profile photo: drop or click</span>
+              <input id="photo-input" type="file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>2. Message boxes</h2>
+        <p class="muted">Leave an empty line to start a new paragraph.</p>
+        <div id="boxes"></div>
+        <button id="add-box" type="button" class="btn">+ Add message box</button>
+      </section>
+      <section class="panel">
+        <h2>3. About section</h2>
+        <div id="columns" class="split three"></div>
+      </section>
+      <div><button id="about-publish" type="submit" class="btn primary">Publish About page</button></div>
+    </form>
+  </div>
+
+  <script src="about-defaults.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

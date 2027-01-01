@@ -1,0 +1,55 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#121214;--paper:#f5f4ef;--lime:#c8f560;--orange:#e8622c;--mono:'IBM Plex Mono',monospace}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+main{flex:1}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:20px 32px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:18px}
+.brand i{color:var(--orange);font-style:normal}
+.badge{background:var(--lime);border-radius:12px;padding:2px 10px;font:600 11px var(--mono)}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}
+nav a{padding:4px 12px;border-radius:16px}
+nav a[aria-current]{background:var(--ink);color:var(--paper)}
+.btn{display:inline-block;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:10px 18px;font-weight:700;font-size:14px}
+.btn.pill{border-radius:24px;box-shadow:none}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800;letter-spacing:-1px;white-space:pre-line}
+h2{font-size:26px;margin-bottom:16px}
+h3{font-size:18px}
+.hero{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.hero-text{flex:3 1 480px;min-width:0;padding:56px 32px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#intro{max-width:520px;white-space:pre-line}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.chip{border:1px solid #b9b7ae;border-radius:6px;padding:6px 10px;font:600 12px var(--mono)}
+.hero-side{flex:2 1 320px;min-width:0;border-left:2px solid var(--ink);padding:40px 24px;display:flex;flex-direction:column;align-items:center}
+#profile-photo{width:280px;max-width:100%;height:320px;object-fit:cover;border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);background:#e4e2da}
+.stickers{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:-24px;position:relative}
+.stickers pre{background:#17171a;color:#9cdcfe;border-radius:10px;padding:12px 16px;font:12px/1.5 var(--mono);transform:rotate(-3deg)}
+.stamp{border:2px dashed var(--ink);background:var(--paper);padding:10px 14px;font:600 13px/1.5 var(--mono);transform:rotate(3deg)}
+.block{padding:40px 32px}
+.block+.block,.messages{border-bottom:2px solid var(--ink)}
+.block>h1{margin-bottom:32px}
+.messages{display:flex;flex-direction:column;gap:24px}
+.message,.card{border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+.message{display:flex;flex-wrap:wrap;gap:24px;padding:24px}
+.message:first-child{background:var(--ink);color:var(--paper)}
+.message .body{flex:2 1 280px;min-width:0}
+.message img{flex:1 1 240px;min-width:0;width:100%;max-height:320px;object-fit:cover;border-radius:8px}
+.message.left img{order:-1}
+.message p,.columns p,.card p{white-space:pre-line;margin-top:10px}
+.columns,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.columns{font-size:15px}
+.card{display:block;padding:20px}
+.card img,.card video{display:block;width:100%;height:220px;object-fit:cover;border-radius:8px;margin-bottom:14px;background:#e4e2da}
+.card img.icon{width:56px;height:56px;object-fit:contain;padding:8px}
+.card p{font-size:14px}
+.card .link{display:inline-block;margin-top:12px;font-weight:700;font-size:13px}
+.card .tech{display:block;margin-top:12px;font:12px var(--mono)}
+.card .level{display:inline-block;margin-top:8px;background:var(--lime);color:var(--ink);border-radius:12px;padding:2px 10px;font:600 11px var(--mono)}
+#projects-list .card:first-child{background:var(--ink);color:var(--paper)}
+footer{background:var(--ink);color:var(--paper);padding:32px;display:flex;flex-direction:column;gap:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:28px;color:var(--lime)}
+footer .mono{font:13px var(--mono)}
+@media(max-width:700px){.top,.block,.hero-text{padding-left:18px;padding-right:18px}.hero-side{border-left:0;border-top:2px solid var(--ink)}}
